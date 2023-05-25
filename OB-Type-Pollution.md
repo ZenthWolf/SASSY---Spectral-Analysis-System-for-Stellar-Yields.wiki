@@ -1,4 +1,8 @@
-Early models routinely prematurely saturated. With about 1000 stars be type (7000 total), a great many configurations saturated at around 75-80% accuracy in the validation data. Increasing training data showed little promise of resolving this deficiency in a preliminary test.
+# Accuracy Saturation
+
+Early models routinely prematurely saturated. With about 1000 stars be type (7000 total, both of these are split 80-20 between training and validation), a great many configurations saturated at around 75-80% accuracy in the validation data. Increasing training data showed little promise of resolving this deficiency in a preliminary test.
+
+***
 
 ![Compared_Validation_Accuracy](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/c794532a-a25a-49bf-b9d9-c696b3e1361f)
 
@@ -12,8 +16,9 @@ Early models routinely prematurely saturated. With about 1000 stars be type (700
 
 (Above) This plot is generated with 8500 samples (1500 per stellar class) shows no significant improvement. Divergence from training accuracy around 10 epochs is common, and has not been well resolved with scheduled learning strategies in prior cases.
 
+# OB-type Cross Contamination
 
-However, it was noticed the presence of "OB" class stars in the SDSS data. These appeared to be stars that ought be classified as either O- or B-type, which was anticipated to cause misclassification. 
+However, it was noticed the presence of "OB" class stars in the SDSS data. These appeared to be stars that ought be classified as either O- or B-type, which was anticipated to cause misclassification. Using sklearn's classification_report supports this idea:
 
               precision    recall  f1-score   support
 
@@ -29,6 +34,83 @@ However, it was noticed the presence of "OB" class stars in the SDSS data. These
     macro avg      0.79      0.79      0.79      2100
     weighted avg   0.79      0.79      0.79      2100
 
-![Compare1500_No_O](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/fea3a8c7-ea77-4add-a5ea-def229dcd9e0)
+These results are taking from the above case with 10500 samples (1500 per type, 80-20 split between training and validation), where overfitting is certainly creeping in. There are notable deficiencies for O- and B-type stars with high degrees of both false positives and negatives. This ought to be due to cross-contamination between these categories and indeed can be investigated by comparing histograms of how these stars are sorted
+
+    classification_hist = [0, 0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 0:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [192, 78, 1, 0, 7, 3, 19]
+    
+    classification_hist = [0, 0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 1:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [95, 174, 9, 1, 12, 2, 7]
+
+Here, it is very clear that the majority of miscategorized stars of the types O and B are swapping between the categories. As anticipated, stars most likely miscategorize into neighboring groups. Below, we can see this with G-type stars (the next most inaccurate type), though it is a problem to see an unexpectedly high number contaminating both O- and B-type categories. This may be due to poor definition of these categories.
+
+    classification_hist = [0, 0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 4:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [15, 12, 0, 19, 244, 9, 1]
+
+Regardless, the high impact on O- and B-type stars stands out for further investigation. As OB-type stars were being regarded as among O-Type stars, the immediate test was to omit all O-Type data and observe the impact.
+
+# Analysis Removing O-type
+
+As OB-type stars had been classed with O-type stars, strictly removing them ought to show remarkable improvement in both B-type stars, as well as then the overall accuracy.
 
 ***
+
+![Compare1500_No_O](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/fea3a8c7-ea77-4add-a5ea-def229dcd9e0)
+
+(Above) A preliminary test that excluded all samples classified as O-Type. Dataset is 8000 samples (1500 per each of the 6 remaining types, 80-20 split between training and validation). Accuracy shows an increase with this omission.
+
+***
+
+By omitting the O-type stars, there is an immediate visible jump, but this is expected given the dropping of one of the lowest performing classes. We can return to the classification_report:
+
+              precision    recall  f1-score   support
+
+        B (0)      0.80      0.87      0.83       300
+        A (1)      0.95      0.91      0.93       300
+        F (2)      0.84      0.80      0.82       300
+        G (3)      0.81      0.81      0.81       300
+        K (4)      0.91      0.94      0.92       300
+        M (5)      0.92      0.90      0.91       300
+
+    accuracy                           0.87      1800
+    macro avg      0.87      0.87      0.87      1800
+    weighted avg   0.87      0.87      0.87      1800
+
+B-Type stars also show a significant improvement relative to the previous situation where OB-type pollution may be a problem for this analysis. While overfitting is present, we still note similarity in B- and G-type being the least accuracy overall. While less suggestive, there may be a strange, remaining cross between these
+
+    classification_hist = [0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 0:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [260, 10, 4, 7, 3, 16]
+    
+    classification_hist = [0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 3:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [17, 0, 25, 242, 14, 2]
+
+There remains a strange attraction of G-type stars into the B-type category, there is a much lesser reverse attractions, but additionally an attraction of B-type stars into the M-type category. This may be more of an issue about defining boundaries for future investigation.
+
+# Extent of Issue
+
+O-type stars are extremely rare, leading to a major restriction in the training data.
