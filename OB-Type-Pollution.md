@@ -113,12 +113,24 @@ There remains a strange attraction of G-type stars into the B-type category, the
 
 # Extent of Issue
 
-O-type stars are extremely rare (estimated at hundreds of a thousandth of one percent of all main sequence stars), leading to a major restriction in the training data.
+O-type stars are extremely rare (estimated at hundreds of a thousandth of one percent of all main sequence stars), leading to a major restriction in the training data. Astroquery finds 6300 stars whose class begins with "O", which was expected to identify O-type stars, and the breadth of types seems limited to cooler temperatures (precisely those that are closest to B-type stars):
 
 |      Class      |      Count      |   Percentage    |
 | --------------- | --------------- | --------------- |
-|        O        | 2625 | ---------- |
-| O8/O9 (167771)  | 1458 | ---------- |
-|  O8e (188001)   | 341 | ---------- |
-| O9.5Iae (30614) | 122 | ---------- |
-|       OB        | 1754 | ---------- |
+|        O        |      2625       |      41.67      |
+| O8/O9 (167771)  |      1458       |      23.14      |
+|  O8e (188001)   |       341       |       5.413     |
+| O9.5Iae (30614) |       122       |       1.937     |
+|       OB        |      1754       |      27.84      |
+
+If the OB class is excluded, 4546 entries remain. As for the lack of coverage in subdivisions, other types have full range of coverage in the 0-9 subdivisions, with the exceptions of K6, K8, and K9 (somewhat surprisingly, not G nor at the border of K and G).
+
+# Possible Resolutions
+
+As the data provided defines the border between O- and B-type, it might be fine to omit the OB-type stars.
+
+Data augmentation might be a relevant possibility, but might need to be done carefully (very unsure of this approach).
+
+Combining O- and B-type stars into a single OB-type category would likely behave well and retain broader adaptability.
+
+If the lack of data remains a problem, O-type stars might need to be cut off.
