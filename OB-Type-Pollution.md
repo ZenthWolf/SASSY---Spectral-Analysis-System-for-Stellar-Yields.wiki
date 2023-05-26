@@ -134,3 +134,48 @@ Data augmentation might be a relevant possibility, but might need to be done car
 Combining O- and B-type stars into a single OB-type category would likely behave well and retain broader adaptability.
 
 If the lack of data remains a problem, O-type stars might need to be cut off.
+
+## Pruning OB-type Labels
+
+By removing data labelled with the OB-type, one hopes this could resolve the cross contamination, leaning on well defining the boundary between O- and B-type stars. Here are initial results of an attempt to do so:
+
+***
+
+![Compare_OB_Pruned](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/37a9c9c3-0d4f-4d49-8743-a457a83b8025)
+
+***
+
+              precision    recall  f1-score   support
+
+           0       0.59      0.67      0.63       300
+           1       0.58      0.58      0.58       300
+           2       0.94      0.92      0.93       300
+           3       0.84      0.80      0.82       300
+           4       0.81      0.78      0.80       300
+           5       0.91      0.91      0.91       300
+           6       0.93      0.90      0.92       300
+
+    accuracy                           0.79      2100
+    macro avg      0.80      0.79      0.80      2100
+    weighted avg   0.80      0.79      0.80      2100
+
+***
+    classification_hist = [0, 0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 0:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [201, 80, 1, 1, 4, 4, 9]
+    
+    classification_hist = [0, 0, 0, 0, 0, 0, 0]
+    for index, star in enumerate(y_true_labels):
+        if star == 1:
+            classed_as = y_pred_labels[index]
+            classification_hist[classed_as] += 1
+    print(classification_hist)
+    [102, 173, 9, 2, 7, 1, 6]
+
+***
+
+There is no impact by simply removing OB-type labels. Similar set up as previous modelling is used here in order to be able to draw meaningful comparison. This suggests it may not be possible to include O-type stars safely at this time. Resolving why this is happening may require focusing explicitly on O- and B-type data only. It may be better to suppress O-type stars for now, develop the model and better analytic approaches (better tracking using classification_report throughout training, for example) before attempted to disentangle these categories further.
