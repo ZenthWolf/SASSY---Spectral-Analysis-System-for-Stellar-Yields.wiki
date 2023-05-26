@@ -113,4 +113,12 @@ There remains a strange attraction of G-type stars into the B-type category, the
 
 # Extent of Issue
 
-O-type stars are extremely rare, leading to a major restriction in the training data.
+O-type stars are extremely rare (estimated at hundreds of a thousandth of one percent of all main sequence stars), leading to a major restriction in the training data.
+
+|      Class      |      Count      |   Percentage    |
+| --------------- | --------------- | --------------- |
+|        O        | 2625 | ---------- |
+| O8/O9 (167771)  | 1458 | ---------- |
+|  O8e (188001)   | 341 | ---------- |
+| O9.5Iae (30614) | 122 | ---------- |
+|       OB        | 1754 | ---------- |
