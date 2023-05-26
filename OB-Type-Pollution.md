@@ -14,7 +14,7 @@ Early models routinely prematurely saturated. With about 1000 stars be type (700
 
 ![Compare1500](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/d50d6257-e8f4-4021-8936-97ea8e2d993d)
 
-(Above) This plot is generated with 8500 samples (1500 per stellar class) shows no significant improvement. Divergence from training accuracy around 10 epochs is common, and has not been well resolved with scheduled learning strategies in prior cases.
+(Above) This plot is generated with 8500 samples (1500 per stellar class) shows no significant improvement (minor note: here there is a rough learning schedule- the latter half has 1/10 of the initial learning rate). Divergence from training accuracy around 10 epochs is common, and has not been well resolved with different scheduled learning strategies in prior cases.
 
 # OB-type Cross Contamination
 
@@ -72,7 +72,7 @@ As OB-type stars had been classed with O-type stars, strictly removing them ough
 
 ![Compare1500_No_O](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/fea3a8c7-ea77-4add-a5ea-def229dcd9e0)
 
-(Above) A preliminary test that excluded all samples classified as O-Type. Dataset is 8000 samples (1500 per each of the 6 remaining types, 80-20 split between training and validation). Accuracy shows an increase with this omission.
+(Above) A preliminary test that excluded all samples classified as O-Type. Dataset is 8000 samples (1500 per each of the 6 remaining types, 80-20 split between training and validation), and uses the previously mentioned schedule where the latter half has 1/10 of the initial learning rate. Accuracy shows an increase with this omission.
 
 ***
 
