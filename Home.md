@@ -1,5 +1,9 @@
 Welcome to the SASSY (Spectral Analysis System for Stellar Yields) wiki!
 
+SASSY is a Neural Net for classifying stars into stellar classes from spectra data, based on the Sloan Digital Sky Survery (SDSS) data.
+
+This a heavy-handed approach to stellar classification for the sake of investigating the utility and limitations of neural network processing.
+
 # Issue Reports
 
 ## [[OB-Type Pollution]]
