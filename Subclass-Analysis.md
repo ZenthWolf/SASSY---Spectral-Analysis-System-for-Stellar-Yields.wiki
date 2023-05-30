@@ -15,13 +15,19 @@ Recall indicates the proportion of true stars labeled of this type. Here, we see
 
 The F1 score suggests F- and G-Type are most underperforming types. Conversely, while B-Type stars underperformed in precision, the high recall-rate causes the label to perform higher than F- and G-Type.
 
-# F-type Misclassification
+## F-type Misclassification
 
 ![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_Contents-G-Type](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/1d94aca8-cede-4bd2-9200-502aca006c6a)
 
-Above, we see the contents of true stars labelled as G-Type by SASSY. F-type stars are very heavily represented (about 75 stars).
+Above, we see the contents of true stars which SASSY labelled as G-Type. F-type stars are very heavily represented (about 75 stars). The tendency of F-Types to drift should therefore be a focus when considering "why do stars drift?".
 
-# B-type Mislabeling
+## B-type Mislabeling
+
+![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_Contents-B-Type](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/54367235-68b0-4ae6-bcdb-4f7d877b1b59)
+
+Above, we see the contents of true stars which SASSY labelled as B-Type. The lack of a distinct signal from any particular type, and the high recall of B-Type stars suggests focusing on the B-Type label can be a focus for the question "why do drifting stars get pulled to a label?". This is in compliment to the above consideration
+
+Immediately this plot also show an odd behavior where M-Type and G-Type stars have the highest representation in the false positives, although the A-Type stars would be expected to dominant due to their natural similarity (i.e. since the stellar classes can be defined by pure temperature, A-Type would be expected to drift into B-Type more readily, but that is not born out in the analysis).
 
 # Subclass Breakdown
 
