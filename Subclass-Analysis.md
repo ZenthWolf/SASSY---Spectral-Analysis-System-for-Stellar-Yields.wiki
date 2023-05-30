@@ -1,3 +1,33 @@
+# Category Metrics
+After removing O-type stars (temporarily per the view of [[OB-Type Pollution]], overall accuracy increase to about 85%. There remains some categorical difficulties which have less obvious motivation than OB-type stars. Deeper analysis may be both necessary for higher accuracy and useful in resolving how to integrate O-Type stars. Consider the metrics tracked using SKLearn:
+
+***
+
+![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_Precision](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/38831287-9605-42c2-aafb-1130d9f535bc)
+
+Precision indicates the proportion of labels which are given correctly. Hence, the above plot shows stars G-type star labels by SASSY are the the most likely to be incorrect.
+
+![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_Recall](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/653d481d-cee3-4f62-a81a-42846898f211)
+
+Recall indicates the proportion of true stars labeled of this type. Here, we see F-Type stars are therefore the most frequently mis-sorted stars by SASSY.
+
+![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_F1-Score](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/7c378939-05f3-46ff-abbe-d4baebd1d7c5)
+
+The F1 score suggests F- and G-Type are most underperforming types. Conversely, while B-Type stars underperformed in precision, the high recall-rate causes the label to perform higher than F- and G-Type.
+
+# F-type Misclassification
+
+![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_Contents-G-Type](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/1d94aca8-cede-4bd2-9200-502aca006c6a)
+
+Above, we see the contents of true stars labelled as G-Type by SASSY. F-type stars are very heavily represented (about 75 stars).
+
+# B-type Mislabeling
+
+# Subclass Breakdown
+
+While SASSY is only concerned with sorting to the largest bins, the behavior in the subclasses may contain more information. 
+
+
 |     Subclass    |Train Correct|Train Wrong|Train Acc.|Test Correct|Test Wrong| Test Acc. |
 |-----------------|-------------|-----------|----------|------------|----------|-----------|
 |B0.5Iae (185859) |      5      |     0     |   100    |      2     |     0    |    100    |
@@ -49,4 +79,5 @@
 |M7               |    130      |     9     |    93.525|     27     |     2    |     93.103|
 |M8               |     82      |     5     |    94.253|     17     |     1    |     94.444|
 |M9               |     48      |     5     |    90.566|      5     |     2    |     71.429|
- 
+
+Notably, the full spectrum seems to not be covered by the current scale of the data. 
