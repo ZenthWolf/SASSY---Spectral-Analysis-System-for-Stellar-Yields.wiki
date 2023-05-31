@@ -31,7 +31,7 @@ Immediately this plot also show an odd behavior where M-Type and G-Type stars ha
 
 # Subclass Breakdown
 
-While SASSY is only concerned with sorting to the largest bins, the behavior in the subclasses may contain more information. 
+While SASSY is only concerned with sorting to the largest bins, the behavior in the subclasses may contain more information. By tabling the classes, roughly organized by temperature. The spread of the data could also present considerable bias.
 
 
 |     Subclass    |Train Correct|Train Wrong|Train Acc.|Test Correct|Test Wrong| Test Acc. |
@@ -86,4 +86,33 @@ While SASSY is only concerned with sorting to the largest bins, the behavior in 
 |M8               |     82      |     5     |    94.253|     17     |     1    |     94.444|
 |M9               |     48      |     5     |    90.566|      5     |     2    |     71.429|
 
-Notably, the full spectrum seems to not be covered by the current scale of the data. 
+## B-Type Stars
+ 
+B-Type stars have a very large amount of labels referring to specific designations. This does not interfere with classification as seen by the success of even low-population labels, including "B9.5V+... (37269)" which includes some unspecified spectral irregularities. However, this could create an overly strong representation of training data in the validation data.
+
+The few miscategorizations come from most luminosity class 6. This is odd, considering these stars exist in the middle of the spectral class's temperature range. However, the table will not illustrate which stars are misidentified as B-Type stars.
+
+![Layer-700-700_Learning-E-4_Window-5_Conv-32-10_Category_Validation_Contents-B-Type](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/43f8150e-a4ce-4dd1-a8c9-f807abb3420c)
+
+Above, we see the stars labeled as B across all epochs and note the most misclassified are the M-Type stars (the furthest in temperature) and G-type stars, where A-type might be the most expected to cross over.
+
+
+## A-Type Stars
+
+Only a single luminosity class suggest SASSY will not be able to well generalize to A-Type stars. It is unclear how lower luminosity classes will be labelled, but could be a potential future investigation. The low population of A0p and high misclassification rate suggests these stars will be poorly classified.
+
+## F-Type Stars
+
+F-Type stars have coverage. As could be expected, the F5 stars which are centralized are well recalled (they are also notable numerous). The gaps in the data of different may make the class boundaries unclear. However, there can also be problems from the internal gaps (e.g. the lack of F6-F8 stars) making it difficult to support the boundary definition. Simply having F9 and G0 stars still shows a limit even when well represented as above.
+
+## G-Type Stars
+
+The G-Type presence in the data set is similar to the F-Type stars, but the all lower luminosity classes are not present. This may be leading to the poor performance of G5 stars, and surprising strength of K1.
+
+## K-Type Stars
+
+K-Type stars scored the second highest F1-Score, and while the coverage is small, the consistency of the data set between training and validation, as well as the balance across luminosities likely give the class it's strong definition (though generalizing the full set will likely show difficulty).
+
+## M-Type Stars
+
+M-Type stars were the highest F1-Scoring class. The full range is present and well balanced. However the main sequence stars seem to vastly underperform. Comparing M0 to M0V spectra may give insight, but most immediately this suggests that the neural net may be complex enough to identify specific difference in dwarf and giant stars. Simplifying the architecture may lead to improvement.
