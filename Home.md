@@ -9,6 +9,9 @@ This a heavy-handed approach to stellar classification for the sake of investiga
 ## [[OB-Type Pollution]]
 Facing saturation of validation accuracy, problems within the data were found to be a limiting factor. Specifically, the designation of "OB-type" stars which do not seem to fit in either O- or B-type, resulting in poor definition between these labels.
 
+## [[Subclass Analysis]]
+An examination of SASSY's success with different subclasses present in the data. The distribution of subclasses also characterizes deficiencies present in the current data set that are likely at fault for the performance saturation of about 85% accuracy.
+
 # Acknowledgement
 
 This project relies on data accessed from the Sloan Digital Sky Survey (SDSS). See https://www.sdss.org/ for more information.
