@@ -26,20 +26,6 @@ The base model is trained for 5 epochs only at the initial learning rate, then t
 
 Increasing complexity correlates with higher performance, but there is a notable saturation in this architecture. While typically larger layers performed better (more notably in minimizing loss) the subsequent gains appear to diminish rapidly between 1/4 and 1/2 of the Base model (between 32 and 64 nodes).
 
-### B-Type 
-
-![Single_Layer_BType_F1](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/8d1d7982-d4fd-4488-9d53-c22be60b6771)
-
-
-B-type stars and labels saw an about equal, large dip in performance at the lowest node count. F1-score only displayed for brevity.
-
-### A-Type
-![Single_Layer_AType_Precision](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/1bfaca21-188d-4c00-84c3-b57460e49d3d)
-![Single_Layer_AType_Recall](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/ec217c27-5472-4601-bf44-2d1e832012b6)
-![Single_Layer_AType_F1](https://github.com/ZenthWolf/SASSY---Spectral-Analysis-System-for-Stellar-Yields/assets/56896547/960d8946-b1f4-464b-aa5f-1dd8b83ed3f8)
-
-Deficiency in A-type precision is a notably distinct from the smaller drop in recall. The A-Type precision and recall was typically good in the Base system. As [[seen|Subclass Analysis]], A-Type stars and labels generally performed well due to the high density in the dataset (with poor generalization expected if deployed beyond the testing environment)
-
 ### Recommendation
 
 Maintaining 128 nodes is reasonable, while considering dropping to 64 nodes as tolerable.
